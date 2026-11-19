@@ -1,0 +1,307 @@
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    width: 100%;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    width: 92%;
+    max-width: 1400px;
+    min-height: 85px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 35px;
+
+    position: relative;
+}
+
+/* =========================
+   LOGO IMAGE
+========================= */
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 150px;
+    height: 65px;
+
+    object-fit: contain;
+    display: block;
+}
+
+/* =========================
+   NAVIGATION MENU
+========================= */
+
+.nav-links {
+    margin-right: 10px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    list-style: none;
+
+    transition: opacity 0.25s ease;
+}
+
+.nav-links a {
+
+    margin-right: 100px;
+    color: #333333;
+    text-decoration: none;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    white-space: nowrap;
+    transition: color 0.25s ease;
+}
+
+.nav-links a:hover {
+    color: #e53935;
+}
+
+/* =========================
+   SEARCH BUTTON
+========================= */
+
+.search-toggle {
+    margin-right: 150px;
+    width: 54px;
+    height: 54px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e53935;
+    color: #ffdf35;
+
+    border: 2px solid #e53935;
+    border-radius: 12px;
+
+    font-size: 24px;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.search-toggle:hover {
+    background: #ffdf35;
+    color: #e53935;
+
+    box-shadow: 0 4px 12px rgba(229, 57, 53, 0.2);
+
+    transform: translateY(-2px);
+}
+
+/* =========================
+   SEARCH FORM
+========================= */
+
+.search-form {
+    position: absolute;
+    left: 0;
+    right: 190px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateX(-15px);
+
+    transition: 0.3s ease;
+}
+
+.search-form input {
+    width: 100%;
+    min-width: 0;
+    height: 60px;
+
+    padding: 0 15px;
+
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 18px;
+
+    outline: none;
+}
+
+.search-form input:focus {
+    border-color: #e53935;
+}
+
+.search-submit {
+    height: 54px;
+    padding: 0 22px;
+
+    background: #e53935;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 20px;
+    font-family: inherit;
+    cursor: pointer;
+
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.search-submit:hover {
+    background: #c62828;
+}
+
+/* =========================
+   DESKTOP SEARCH ACTIVE
+========================= */
+
+.navbar.search-open .nav-links {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.navbar.search-open .search-form {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateX(0);
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media screen and (max-width: 768px) {
+
+    .header{
+        width: 100%;
+        
+        box-shadow: none;
+        border-bottom: 1px solid black;
+    }
+
+    .navbar {
+        width: 100%;
+        min-height: auto;
+
+        padding: 12px 0;
+
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 15px;
+    }
+
+    /* Logo */
+
+    .logo img {
+        width: 125px;
+        height: 55px;
+        margin-right: 30px;
+    }
+
+    /* Menu */
+
+    .nav-links {
+        grid-column: 1 / -1;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+
+        width: 80%;
+        gap: 15px 22px;
+    }
+
+    .nav-links a {
+        font-size: 15px;
+        font-weight: bold;
+        margin-right: 1px;       
+    }
+
+    /* Search Button */
+
+    .search-toggle {
+        display: none;
+    }
+
+    /* Search Form */
+
+    .search-form {
+        display: none;
+    }
+
+    .navbar.search-open .nav-links {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .navbar.search-open .search-form {
+        display: none;
+    }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media screen and (max-width: 380px) {
+
+    .navbar {
+        gap: 12px;
+    }
+
+    .logo img {
+        width: 110px;
+        height: 48px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .search-submit {
+        padding: 0 12px;
+    }
+}
