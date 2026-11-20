@@ -18,13 +18,138 @@
             <img src="logo/My Pizza Badge Logo.png" alt="My Pitzza Logo">
         </a>
 
+                
         <!-- Navigation Menu -->
         <ul class="nav-links">
-            <li><a href="#">پرطرفدارترین</a></li>
-            <li><a href="#">قیمت مناسب</a></li>
-            <li><a href="#">پیشنهادی</a></li>
-            <li><a href="#">خریدهای قبلی</a></li>
+            <li>
+                <button class="nav-menu-trigger" type="button" data-menu="popular" aria-expanded="false">
+                    پرطرفدارترین <span>⌄</span>
+                </button>
+            </li>
+            <li>
+                <button class="nav-menu-trigger" type="button" data-menu="budget" aria-expanded="false">
+                    قیمت مناسب <span>⌄</span>
+                </button>
+            </li>
+            <li>
+                <button class="nav-menu-trigger" type="button" data-menu="offers" aria-expanded="false">
+                    پیشنهادی <span>⌄</span>
+                </button>
+            </li>
+            <li>
+                <button class="nav-menu-trigger" type="button" data-menu="previous" aria-expanded="false">
+                    خریدهای قبلی <span>⌄</span>
+                </button>
+            </li>
         </ul>
+
+        <!-- Dropdown Menu -->
+        <div class="mega-menu" id="megaMenu">
+
+            <!-- پرطرفدارترین -->
+            <div class="mega-menu-content" data-panel="popular">
+                <div class="mega-card">
+                    <span class="mega-icon">🍕</span>
+                    <h3>پیتزا پپرونی</h3>
+                    <p>یکی از محبوب‌ترین انتخاب‌ها</p>
+                    <strong>۲۵۰٬۰۰۰ تومان</strong>
+                </div>
+                <div class="mega-card">
+                    <span class="mega-icon">🍔</span>
+                    <h3>همبرگر مخصوص</h3>
+                    <p>طعم محبوب مشتری‌ها</p>
+                    <strong>قیمت نمونه</strong>
+                </div>
+                <div class="mega-card">
+                    <span class="mega-icon">🍟</span>
+                    <h3>سیب‌زمینی ویژه</h3>
+                    <p>انتخاب پرطرفدار کنار غذا</p>
+                    <strong>قیمت نمونه</strong>
+                </div>
+            </div>
+
+            <!-- قیمت مناسب -->
+            <div class="mega-menu-content" data-panel="budget">
+                <div class="mega-card">
+                    <span class="mega-icon">🥪</span>
+                    <h3>ساندویچ فلافل</h3>
+                    <p>یک انتخاب اقتصادی</p>
+                    <strong>قیمت نمونه</strong>
+                </div>
+                <div class="mega-card">
+                    <span class="mega-icon">🍕</span>
+                    <h3>پیتزا مخلوط</h3>
+                    <p>خوشمزه و مقرون‌به‌صرفه</p>
+                    <strong>قیمت نمونه</strong>
+                </div>
+                <div class="mega-card">
+                    <span class="mega-icon">🥤</span>
+                    <h3>نوشابه</h3>
+                    <p>نوشیدنی همراه غذا</p>
+                    <strong>قیمت نمونه</strong>
+                </div>
+                <div class="mega-card">
+                    <span class="mega-icon">🥔</span>
+                    <h3>سیب‌زمینی</h3>
+                    <p>یک پیش‌غذای اقتصادی</p>
+                    <strong>قیمت نمونه</strong>
+                </div>
+            </div>
+
+            <!-- پیشنهادی و تخفیف‌ها -->
+            <div class="mega-menu-content" data-panel="offers">
+                <div class="mega-card discount-card">
+                    <span class="mega-icon">🔥</span>
+                    <h3>پیتزا مرغ و قارچ</h3>
+                    <p>پیشنهاد ویژه</p>
+                    <del>۳۰۰٬۰۰۰ تومان</del>
+                    <strong>۲۵۰٬۰۰۰ تومان</strong>
+                    <span class="discount-label">تخفیف نمونه</span>
+                </div>
+                <div class="mega-card discount-card">
+                    <span class="mega-icon">🍔</span>
+                    <h3>همبرگر پنیر</h3>
+                    <p>پیشنهاد امروز</p>
+                    <del>۲۰۰٬۰۰۰ تومان</del>
+                    <strong>۱۷۰٬۰۰۰ تومان</strong>
+                    <span class="discount-label">تخفیف نمونه</span>
+                </div>
+                <div class="mega-card discount-card">
+                    <span class="mega-icon">🍟</span>
+                    <h3>سیب‌زمینی ویژه</h3>
+                    <p>پیشنهاد محبوب</p>
+                    <del>۱۵۰٬۰۰۰ تومان</del>
+                    <strong>۱۲۰٬۰۰۰ تومان</strong>
+                    <span class="discount-label">تخفیف نمونه</span>
+                </div>
+            </div>
+
+            <!-- خریدهای قبلی -->
+            <div class="mega-menu-content" data-panel="previous">
+                <div class="mega-card">
+                    <span class="mega-icon">🧾</span>
+                    <h3>سفارش شماره ۱</h3>
+                    <p>پیتزا پپرونی + نوشابه</p>
+                    <strong>مبلغ نمونه: ۳۰۰٬۰۰۰ تومان</strong>
+                    <small>وضعیت: تحویل‌شده</small>
+                </div>
+                <div class="mega-card">
+                    <span class="mega-icon">🧾</span>
+                    <h3>سفارش شماره ۲</h3>
+                    <p>همبرگر + سیب‌زمینی</p>
+                    <strong>مبلغ نمونه: ۲۵۰٬۰۰۰ تومان</strong>
+                    <small>وضعیت: تحویل‌شده</small>
+                </div>
+                <div class="mega-card">
+                    <span class="mega-icon">🧾</span>
+                    <h3>سفارش شماره ۳</h3>
+                    <p>پیتزا مخلوط + دوغ</p>
+                    <strong>مبلغ نمونه: ۲۸۰٬۰۰۰ تومان</strong>
+                    <small>وضعیت: تحویل‌شده</small>
+                </div>
+            </div>
+
+        </div>
 
         <!-- Search Button -->
         <button

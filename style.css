@@ -90,10 +90,9 @@
 ========================= */
 
 .search-toggle {
-    margin-right: 120px;
+    margin-right: 80px;
     width: 54px;
     height: 54px;
-
     flex-shrink: 0;
 
     display: flex;
@@ -115,9 +114,7 @@
 .search-toggle:hover {
     background: #ffdf35;
     color: #e53935;
-
     box-shadow: 0 4px 12px rgba(229, 57, 53, 0.2);
-
     transform: translateY(-2px);
 }
 
@@ -129,6 +126,7 @@
     position: absolute;
     left: 0;
     right: 190px;
+    z-index: 10;
 
     display: flex;
     align-items: center;
@@ -139,7 +137,6 @@
     pointer-events: none;
 
     transform: translateX(-15px);
-
     transition: 0.3s ease;
 }
 
@@ -155,7 +152,6 @@
 
     font-family: inherit;
     font-size: 18px;
-
     outline: none;
 }
 
@@ -199,14 +195,315 @@
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-
     transform: translateX(0);
 }
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media screen and (max-width: 768px) {
+
+    .header{
+        width: 100%;
+        height: 150px;
+        box-shadow: none;
+        border-bottom: 1px solid black;
+    }
+
+    .navbar {
+        width: 100%;
+        min-height: auto;
+
+        padding: 12px 0;
+
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 15px;
+    }
+
+    /* Logo */
+
+    .logo img {
+        width: 125px;
+        height: 55px;
+        margin-right: 30px;
+    }
+
+    .search-toggle {
+        display: none;
+    }
+
+   .search-form {
+        display: none;
+    }
+
+   .navbar.search-open .search-form {
+        display: none;
+    }
+}
+
+
+/* =========================
+   HEADER DROPDOWN MENU
+========================= */
+
+.nav-links li {
+    list-style: none;
+}
+
+.nav-menu-trigger {
+    margin-right: 100px;
+    padding: 10px 0;
+    border: none;
+    background: transparent;
+    color: #333;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.nav-menu-trigger:hover,
+.nav-menu-trigger[aria-expanded="true"] {
+    color: #e53935;
+}
+
+.nav-menu-trigger span {
+    display: inline-block;
+    margin-right: 4px;
+    transition: transform 0.25s ease;
+}
+
+.nav-menu-trigger[aria-expanded="true"] span {
+    transform: rotate(180deg);
+}
+
+/* پنل اصلی */
+
+.mega-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(760px, 90vw);
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 15px;
+
+    background: rgba(255, 255, 255, 0.98);
+    border: 1px solid #eeeeee;
+    border-top: 4px solid #e53935;
+    border-radius: 14px;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.14);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: 0.25s ease;
+
+    z-index: 1100;
+}
+
+.mega-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* محتوای هر منو - حالت دسکتاپ عمودی */
+
+.mega-menu-content {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mega-menu-content.is-active {
+    display: flex;
+}
+
+/* کارت‌ها */
+
+.mega-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 45px 1fr auto;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 75px;
+    padding: 12px 15px;
+
+    background: #fff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+
+    transition: 0.2s ease;
+}
+
+.mega-card:hover {
+    border-color: #e53935;
+    background: #fffafa;
+    transform: translateX(-3px);
+}
+
+.mega-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff0f0;
+    border-radius: 10px;
+    font-size: 23px;
+}
+
+.mega-card h3 {
+    margin: 0;
+    color: #333;
+    font-size: 14px;
+}
+
+.mega-card p {
+    margin: 5px 0 0;
+    color: #888;
+    font-size: 12px;
+}
+
+.mega-card strong {
+    color: #e53935;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.mega-card del {
+    color: #999;
+    font-size: 11px;
+}
+
+.mega-card small {
+    color: #168447;
+    font-size: 11px;
+}
+
+.discount-label {
+    position: absolute;
+    top: 5px;
+    left: 8px;
+    color: #e53935;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* =========================
+   MOBILE DROPDOWN
+========================= */
+
+@media screen and (max-width: 768px) {
+
+    .nav-menu-trigger {
+        margin-right: -1px;
+        padding: 7px 0;
+        font-size: 12px;
+    }
+
+    .mega-menu {
+        position: relative;
+        top: auto;
+        right: auto;
+
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: none;
+        max-height: none;
+        box-sizing: border-box;
+
+        margin: 0;
+        padding: 12px 10px;
+
+        border-radius: 12px;
+        border-top: 3px solid #e53935;
+
+        transform: translateY(-6px);
+    }
+
+    .mega-menu-content.is-active {
+        display: flex;
+        flex-direction: row;
+        gap: 12px;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        padding: 3px 2px 12px;
+
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .mega-card {
+        min-width: 190px;
+        width: 190px;
+        min-height: 125px;
+        box-sizing: border-box;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+
+        padding: 12px;
+        gap: 6px;
+
+        scroll-snap-align: start;
+    }
+
+    .mega-card:hover {
+        transform: none;
+    }
+
+    .mega-card h3 {
+        font-size: 13px;
+    }
+
+    .mega-card p {
+        font-size: 11px;
+    }
+
+    .mega-card strong {
+        font-size: 12px;
+        white-space: normal;
+    }
+
+    .discount-label {
+        position: static;
+        font-size: 10px;
+    }
+}
+
+@media screen and (max-width: 380px) {
+
+    .nav-menu-trigger {
+        font-size: 12px;
+    }
+
+    .mega-card {
+        min-width: 165px;
+        width: 165px;
+    }
+}
+
 
 
 /*==========================
            MAIN
-============================/*
+============================*/
 
 
 /* =========================
@@ -579,39 +876,6 @@
 
 }
 
-
-/* =========================
-   MOBILE RESPONSIVE
-========================= */
-
-@media screen and (max-width: 768px) {
-
-    .header{
-        width: 100%;
-        
-        box-shadow: none;
-        border-bottom: 1px solid black;
-    }
-
-    .navbar {
-        width: 100%;
-        min-height: auto;
-
-        padding: 12px 0;
-
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 15px;
-    }
-
-    /* Logo */
-
-    .logo img {
-        width: 125px;
-        height: 55px;
-        margin-right: 30px;
-    }
-
     /* Menu */
 
     .nav-links {
@@ -632,28 +896,6 @@
         margin-right: 1px;       
     }
 
-    /* Search Button */
-
-    .search-toggle {
-        display: none;
-    }
-
-    /* Search Form */
-
-    .search-form {
-        display: none;
-    }
-
-    .navbar.search-open .nav-links {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-    }
-
-    .navbar.search-open .search-form {
-        display: none;
-    }
-}
 
 /* =========================
    SMALL MOBILE
@@ -779,6 +1021,7 @@
 @media screen and (max-width: 768px) {
     .footer {
         padding: 35px 6% 0;
+        width: 88%;
     }
 
     .footer-container {
@@ -872,8 +1115,8 @@
 
 @media screen and (max-width: 480px) {
     .bottom-navbar {
-        width: 92%;
-        height: 68px;
+        width: 72%;
+        height: 58px;
         bottom: 12px;
     }
 
